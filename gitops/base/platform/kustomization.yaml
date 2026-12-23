@@ -4,3 +4,4 @@ resources:
   - namespaces.yaml
   - quotas.yaml
   - limitranges.yaml
+  - rbac.yaml
