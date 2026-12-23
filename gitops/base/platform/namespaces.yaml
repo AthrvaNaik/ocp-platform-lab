@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: athrva-lab-dev
+  labels:
+    owner: athrva
+    env: dev
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: athrva-lab-prod
+  labels:
+    owner: athrva
+    env: prod
