@@ -5,3 +5,4 @@ resources:
   - quotas.yaml
   - limitranges.yaml
   - rbac.yaml
+  - networkpolicies.yaml
