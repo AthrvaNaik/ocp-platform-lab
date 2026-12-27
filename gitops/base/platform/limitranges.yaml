@@ -13,8 +13,8 @@ spec:
         cpu: 50m
         memory: 64Mi
       max:
-        cpu: 500m
-        memory: 1Gi
+        cpu: "2"
+        memory: 4Gi
 ---
 apiVersion: v1
 kind: LimitRange
