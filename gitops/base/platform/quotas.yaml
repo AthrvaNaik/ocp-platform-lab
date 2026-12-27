@@ -5,13 +5,13 @@ metadata:
   namespace: athrva-lab-dev
 spec:
   hard:
-    requests.cpu: "1"
-    requests.memory: 2Gi
-    limits.cpu: "2"
-    limits.memory: 4Gi
+    requests.cpu: "4"
+    requests.memory: 8Gi
+    limits.cpu: "6"
+    limits.memory: 12Gi
     pods: "10"
-    persistentvolumeclaims: "2"
-    requests.storage: 5Gi
+    persistentvolumeclaims: "10"
+    requests.storage: 100Gi
 ---
 apiVersion: v1
 kind: ResourceQuota
