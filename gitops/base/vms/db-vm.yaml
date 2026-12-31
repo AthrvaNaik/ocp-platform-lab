@@ -1,0 +1,60 @@
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: db-vm
+  labels:
+    app: db-vm
+    owner: athrva
+spec:
+  runStrategy: Halted
+  dataVolumeTemplates:
+    - metadata:
+        name: db-vm-root
+      spec:
+        sourceRef:
+          kind: DataSource
+          name: centos-stream9
+          namespace: openshift-virtualization-os-images
+        storage:
+          storageClassName: ocs-storagecluster-ceph-rbd-virtualization
+          resources:
+            requests:
+              storage: 30Gi
+  template:
+    metadata:
+      labels:
+        app: db-vm
+        owner: athrva
+    spec:
+      domain:
+        cpu:
+          cores: 1
+        resources:
+          requests:
+            cpu: 250m
+            memory: 2Gi
+          limits:
+            cpu: "1"
+            memory: 2Gi
+        devices:
+          disks:
+            - name: rootdisk
+              disk:
+                bus: virtio
+            - name: cloudinitdisk
+              disk:
+                bus: virtio
+          interfaces:
+            - name: default
+              masquerade: {}
+      networks:
+        - name: default
+          pod: {}
+      volumes:
+        - name: rootdisk
+          dataVolume:
+            name: db-vm-root
+        - name: cloudinitdisk
+          cloudInitNoCloud:
+            userDataSecretRef:
+              name: db-vm-cloudinit
